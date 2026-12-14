@@ -1,7 +1,7 @@
 # Fiche store — Fiche en clair
 
 Textes à coller dans le Chrome Web Store et sur addons.mozilla.org. Captures : `store/screenshots/`
-(1280×800). Icône : `public/icon/128.png`.
+(1280×800). Icône de fiche Chrome (128×128, marge transparente) : `store/icon-store-128.png`.
 
 ## Nom
 
