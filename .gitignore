@@ -1,0 +1,13 @@
+node_modules
+.output
+.wxt
+*.log
+.DS_Store
+
+# Jamais de vraie fiche de paie dans le dépôt : seuls les PDF synthétiques des fixtures sont suivis.
+*.pdf
+!tests/fixtures/*.pdf
+
+# Fichiers d'agent locaux
+/CLAUDE.md
+/AGENTS.md

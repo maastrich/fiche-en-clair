@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fiche en clair — page de test</title>
+    <style>
+      body { margin: 0; }
+      .intro { max-width: 860px; margin: 0 auto; padding: 24px 16px 0; }
+      .intro h1 { font-size: 20px; margin: 0 0 6px; }
+      #drop {
+        display: block; margin-top: 14px; padding: 28px; border: 2px dashed var(--line); border-radius: 14px;
+        text-align: center; background: var(--card); cursor: pointer;
+      }
+      #drop.over { border-color: var(--accent); background: var(--accent-soft); }
+      #error { margin-top: 12px; }
+      .actions { margin-top: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .actions button {
+        font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid var(--line);
+        padding: 4px 12px; background: var(--card); color: var(--ink);
+      }
+      body.root { min-height: 100vh; background: var(--bg); }
+    </style>
+  </head>
+  <body class="root">
+    <div class="intro">
+      <h1>Fiche en clair — page de test</h1>
+      <p class="muted">
+        Déposez un ou plusieurs bulletins PDF. Tout est analysé dans cette page : rien n'est envoyé,
+        le PDF n'est pas conservé. Seuls quelques montants par mois sont gardés en local pour comparer
+        avec le mois précédent.
+      </p>
+      <label id="drop">
+        Déposez un PDF ici, ou cliquez pour choisir un fichier
+        <input id="file" type="file" accept="application/pdf" multiple hidden />
+      </label>
+      <p id="error" class="warning" hidden></p>
+      <div class="actions">
+        <span id="history" class="muted"></span>
+        <button id="clear" type="button" hidden>Effacer l'historique local</button>
+      </div>
+    </div>
+    <main id="view"></main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
