@@ -53,7 +53,7 @@ Fiche en clair est une aide à la lecture : le bulletin original fait foi. Proje
 
 **Utilisation des données** : aucune case à cocher dans « collecte de données » (rien n’est collecté ni transmis). Cocher les trois attestations (pas de vente, pas d’usage sans rapport, pas d’usage pour la solvabilité).
 
-**URL de la politique de confidentialité** : `https://github.com/maastrich/eurecia-payslip/blob/main/PRIVACY.md`
+**URL de la politique de confidentialité** : `https://github.com/maastrich/fiche-en-clair/blob/main/PRIVACY.md`
 
 ## Firefox (addons.mozilla.org)
 
