@@ -29,7 +29,7 @@ pnpm build:firefox    # → .output/firefox-mv3
 3. Recharger l'onglet Eurecia, puis ouvrir un bulletin.
 
 **Safari** (non testé) : `pnpm build:safari`, puis
-`xcrun safari-web-extension-converter .output/safari-mv2`.
+`xcrun safari-web-extension-converter .output/safari-mv3`.
 
 Après une modification du code : relancer le build, cliquer sur « Recharger » dans la page des
 extensions, puis recharger l'onglet Eurecia.
