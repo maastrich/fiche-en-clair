@@ -6,7 +6,7 @@ export const STYLES = /* css */ `
   --slice-1: #00214d; --slice-2: #0b6fdb; --slice-3: #6cc7ea; --slice-4: #dcebfd;
   color: var(--ink);
   color-scheme: light;
-  font: 14px/1.4 Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 .payslip { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 20px; }

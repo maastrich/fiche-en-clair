@@ -1,13 +1,24 @@
-# eurecia-payslip
+# Bulletin Clair
 
-Extension navigateur (Chrome / Edge / Brave / Firefox) qui affiche une vue lisible de la fiche de
-paie ouverte dans Eurecia : net payé en gros, cascade brut → net → net payé, cotisations regroupées
-par famille avec une explication, impôt, congés / RTT, cumuls, coût employeur, et écart avec le mois
-précédent.
+Extension navigateur (Chrome / Edge / Brave / Firefox) qui affiche une vue lisible du bulletin de
+paie ouvert dans Eurecia : salaire avant et après impôt, calcul du net ligne par ligne, congés /
+RTT, cumuls, répartition du brut, cotisations regroupées par famille avec une explication, coût
+employeur, et écart avec le mois précédent.
 
-Tout est calculé dans le navigateur. Rien n'est envoyé nulle part.
+Tout est calculé dans le navigateur. Rien n'est envoyé nulle part
+([politique de confidentialité](PRIVACY.md)).
 
-## Installer en mode développeur
+Projet indépendant, sans lien avec Eurecia ni Silae.
+
+## Installer
+
+- **Firefox / Chrome / Edge** : depuis le store du navigateur, une fois l'extension publiée.
+- **Sans store (Chrome, Edge, Brave)** : télécharger `bulletin-clair-<version>-chrome.zip` depuis
+  les [releases](../../releases), le dézipper, puis `chrome://extensions` → « Mode développeur » →
+  « Charger l'extension non empaquetée » → choisir le dossier dézippé. Pas de mise à jour
+  automatique dans ce cas.
+
+## Installer depuis les sources
 
 ```bash
 pnpm install
@@ -61,6 +72,20 @@ extensions, puis recharger l'onglet Eurecia.
 Bulletin clarifié tel que produit par Silae (colonnes « Base / Taux / A déduire / A payer / Charges
 patronales », pied de page cumuls et congés). Le parseur se repère sur les en-têtes de colonnes et
 les libellés, pas sur des positions fixes.
+
+## Publier une version
+
+1. Monter `version` dans `package.json`, fusionner sur `main`.
+2. `git tag v<version> && git push origin v<version>` : le workflow `Release` vérifie, construit et
+   attache à une release GitHub les archives `-chrome.zip`, `-firefox.zip` et `-sources.zip`.
+3. Chrome Web Store : envoyer `-chrome.zip` dans la
+   [console développeur](https://chrome.google.com/webstore/devconsole).
+4. Firefox : envoyer `-firefox.zip` puis `-sources.zip` sur
+   [addons.mozilla.org](https://addons.mozilla.org/developers/).
+
+Textes de la fiche, justifications de permissions et notes pour les relecteurs :
+[`store/listing.md`](store/listing.md). Captures : `store/screenshots/`, régénérées par
+`pnpm build && scripts/screenshots.sh`. Icône : `store/icon.svg` → `public/icon/`.
 
 ## Développement
 

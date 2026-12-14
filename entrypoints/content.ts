@@ -153,7 +153,7 @@ export default defineContentScript({
       else if (event.data.type === 'pdf' && event.data.buffer instanceof ArrayBuffer) {
         // Document non reconnu ou erreur d'analyse : on laisse la page d'origine intacte.
         onPdf(event.data.buffer).catch((error) => {
-          console.debug('[eurecia-payslip] analyse impossible, page laissée telle quelle', error);
+          console.debug('[bulletin-clair] analyse impossible, page laissée telle quelle', error);
         });
       }
     });

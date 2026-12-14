@@ -5,7 +5,7 @@ export function payslipIdFromHash(hash: string): string | undefined {
   return PREVIEW.exec(hash)?.[1]?.toLowerCase();
 }
 
-export const HOOK_SOURCE = 'eurecia-payslip-hook';
+export const HOOK_SOURCE = 'bulletin-clair-hook';
 
 export type HookMessage =
   | { source: typeof HOOK_SOURCE; type: 'pdf'; buffer: ArrayBuffer }

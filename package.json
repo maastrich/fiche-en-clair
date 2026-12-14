@@ -1,8 +1,9 @@
 {
-  "name": "eurecia-payslip",
+  "name": "bulletin-clair",
   "private": true,
   "version": "0.1.0",
-  "description": "Rend lisible la fiche de paie affichée par Eurecia (analyse 100 % locale).",
+  "description": "Extension navigateur : une vue claire du bulletin de paie, analysée 100 % en local.",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.8.1",
   "scripts": {
