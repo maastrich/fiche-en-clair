@@ -12,11 +12,9 @@ Projet indépendant, sans lien avec Eurecia ni Silae.
 
 ## Installer
 
-- **Firefox / Chrome / Edge** : depuis le store du navigateur, une fois l'extension publiée.
-- **Sans store (Chrome, Edge, Brave)** : télécharger `fiche-en-clair-<version>-chrome.zip` depuis
-  les [releases](../../releases), le dézipper, puis `chrome://extensions` → « Mode développeur » →
-  « Charger l'extension non empaquetée » → choisir le dossier dézippé. Pas de mise à jour
-  automatique dans ce cas.
+- **Dès maintenant, à la main** : suivre le [guide d'installation](INSTALL.md) (Chrome, Edge, Brave,
+  Firefox). Quelques minutes, sans connaissance technique.
+- **Depuis le store du navigateur** : en cours de validation. Les liens seront ajoutés ici.
 
 ## Installer depuis les sources
 
@@ -81,7 +79,9 @@ les libellés, pas sur des positions fixes.
 3. Chrome Web Store : envoyer `-chrome.zip` dans la
    [console développeur](https://chrome.google.com/webstore/devconsole).
 4. Firefox : envoyer `-firefox.zip` puis `-sources.zip` sur
-   [addons.mozilla.org](https://addons.mozilla.org/developers/).
+   [addons.mozilla.org](https://addons.mozilla.org/developers/) (canal « On your own »), télécharger
+   le `.xpi` signé et l'attacher à la release :
+   `gh release upload v<version> fiche-en-clair-<version>-firefox.xpi`.
 
 Textes de la fiche, justifications de permissions et notes pour les relecteurs :
 [`store/listing.md`](store/listing.md). Captures : `store/screenshots/`, régénérées par
