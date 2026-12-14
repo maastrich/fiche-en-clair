@@ -36,8 +36,8 @@ extensions, puis recharger l'onglet Eurecia.
 
 ## Utiliser
 
-- Sur l'aperçu d'un bulletin, la vue lisible remplace l'aperçu. « Voir le bulletin original » la
-  masque ; la pastille « Vue lisible » la rappelle. Le choix est mémorisé.
+- Sur l'aperçu d'un bulletin, rien ne change à l'arrivée : une pastille « Vue lisible » apparaît.
+  Un clic affiche la vue lisible par-dessus l'aperçu ; « Voir le bulletin original » la referme.
 - Si le document n'est pas reconnu, l'extension ne fait rien : la page reste telle quelle.
 - **Page de test** : cliquer sur l'icône de l'extension ouvre une page où déposer un ou plusieurs
   PDF. Pratique pour vérifier l'analyse sur sa vraie fiche, ou pour charger d'anciens bulletins et

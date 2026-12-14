@@ -7,7 +7,6 @@ import { HOOK_SOURCE, type HookMessage, payslipIdFromHash } from '../lib/route.t
 import { renderPayslip } from '../lib/view/render.ts';
 import { STYLES } from '../lib/view/styles.ts';
 
-const PREF_KEY = 'showReadable';
 const PREVIEW_SELECTOR =
   '.vue-pdf-embed, canvas, embed[type="application/pdf"], object[type="application/pdf"], iframe[src^="blob:"]';
 
@@ -38,12 +37,9 @@ export default defineContentScript({
     let overlay: HTMLElement | undefined;
     let pill: HTMLElement | undefined;
     let timer: ReturnType<typeof setInterval> | undefined;
-    let showReadable = true;
+    /** Toujours fermée à l'arrivée : l'aperçu d'origine reste la vue par défaut. */
+    let showReadable = false;
     let mountedId: string | undefined;
-
-    void browser.storage.local.get(PREF_KEY).then((items) => {
-      if (items[PREF_KEY] === false) showReadable = false;
-    });
 
     /** Zone occupée par l'aperçu d'origine, pour poser la vue lisible exactement dessus. */
     function previewRect() {
@@ -88,7 +84,6 @@ export default defineContentScript({
 
     function toggle(next: boolean) {
       showReadable = next;
-      void browser.storage.local.set({ [PREF_KEY]: next });
       layout();
     }
 
@@ -96,6 +91,7 @@ export default defineContentScript({
       clearInterval(timer);
       host?.remove();
       host = overlay = pill = undefined;
+      showReadable = false;
       mountedId = undefined;
     }
 
