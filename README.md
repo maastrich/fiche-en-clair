@@ -1,4 +1,4 @@
-# Bulletin Clair
+# Fiche en clair
 
 Extension navigateur (Chrome / Edge / Brave / Firefox) qui affiche une vue lisible du bulletin de
 paie ouvert dans Eurecia : salaire avant et après impôt, calcul du net ligne par ligne, congés /
@@ -13,7 +13,7 @@ Projet indépendant, sans lien avec Eurecia ni Silae.
 ## Installer
 
 - **Firefox / Chrome / Edge** : depuis le store du navigateur, une fois l'extension publiée.
-- **Sans store (Chrome, Edge, Brave)** : télécharger `bulletin-clair-<version>-chrome.zip` depuis
+- **Sans store (Chrome, Edge, Brave)** : télécharger `fiche-en-clair-<version>-chrome.zip` depuis
   les [releases](../../releases), le dézipper, puis `chrome://extensions` → « Mode développeur » →
   « Charger l'extension non empaquetée » → choisir le dossier dézippé. Pas de mise à jour
   automatique dans ce cas.

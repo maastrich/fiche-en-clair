@@ -1,8 +1,8 @@
-# Politique de confidentialité — Bulletin Clair
+# Politique de confidentialité — Fiche en clair
 
 _Dernière mise à jour : 14 décembre 2026_
 
-Bulletin Clair ne collecte, ne transmet et ne vend aucune donnée.
+Fiche en clair ne collecte, ne transmet et ne vend aucune donnée.
 
 ## Ce que l'extension traite
 
@@ -30,4 +30,4 @@ l'historique. Désinstaller l'extension supprime tout.
 
 Questions ou signalements : ouvrir un ticket sur le dépôt GitHub du projet.
 
-Bulletin Clair est un projet indépendant, sans lien avec Eurecia ni Silae.
+Fiche en clair est un projet indépendant, sans lien avec Eurecia ni Silae.

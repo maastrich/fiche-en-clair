@@ -7,7 +7,7 @@ export default defineConfig({
   // Archive des sources (demandée par Mozilla) : sans les fichiers d'agent locaux.
   zip: { excludeSources: ['CLAUDE.md', 'AGENTS.md', 'store/screenshots/**'] },
   manifest: ({ browser }) => ({
-    name: 'Bulletin Clair',
+    name: 'Fiche en clair',
     description:
       'Une vue claire de votre bulletin de paie : net, calcul du net, congés, cumuls. Analyse 100 % locale, rien n’est envoyé.',
     permissions: ['storage'],
@@ -15,7 +15,7 @@ export default defineConfig({
     ...(browser === 'firefox' && {
       browser_specific_settings: {
         gecko: {
-          id: 'bulletin-clair@maastrich.dev',
+          id: 'fiche-en-clair@maastrich.dev',
           // Les content scripts en monde MAIN demandent Firefox 128+.
           strict_min_version: '128.0',
           data_collection_permissions: { required: ['none'] },

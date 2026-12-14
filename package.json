@@ -1,5 +1,5 @@
 {
-  "name": "bulletin-clair",
+  "name": "fiche-en-clair",
   "private": true,
   "version": "0.1.0",
   "description": "Extension navigateur : une vue claire du bulletin de paie, analysée 100 % en local.",

@@ -1,11 +1,11 @@
-# Fiche store — Bulletin Clair
+# Fiche store — Fiche en clair
 
 Textes à coller dans le Chrome Web Store et sur addons.mozilla.org. Captures : `store/screenshots/`
 (1280×800). Icône : `public/icon/128.png`.
 
 ## Nom
 
-Bulletin Clair
+Fiche en clair
 
 ## Résumé (132 caractères max.)
 
@@ -17,7 +17,7 @@ Chrome : Outils (« Tools ») · Firefox : Autres / Productivité · Langue : fr
 
 ## Description
 
-Bulletin Clair transforme le bulletin de paie brut en une vue lisible, directement dans votre navigateur.
+Fiche en clair transforme le bulletin de paie brut en une vue lisible, directement dans votre navigateur.
 
 Ce que vous voyez :
 • votre salaire avant et après impôt, le prélèvement à la source et le montant net social ;
@@ -39,7 +39,7 @@ Vie privée :
 
 Format pris en charge : bulletins clarifiés produits par Silae, tels qu’affichés dans Eurecia.
 
-Bulletin Clair est une aide à la lecture : le bulletin original fait foi. Projet indépendant, sans lien avec Eurecia ni Silae.
+Fiche en clair est une aide à la lecture : le bulletin original fait foi. Projet indépendant, sans lien avec Eurecia ni Silae.
 
 ## Chrome Web Store — onglet « Pratiques de confidentialité »
 
@@ -57,16 +57,16 @@ Bulletin Clair est une aide à la lecture : le bulletin original fait foi. Proje
 
 ## Firefox (addons.mozilla.org)
 
-- Fichier : `bulletin-clair-<version>-firefox.zip`.
+- Fichier : `fiche-en-clair-<version>-firefox.zip`.
 - « Avez-vous besoin de soumettre le code source ? » : **oui** (le code est empaqueté et minifié) →
-  envoyer `bulletin-clair-<version>-sources.zip`.
+  envoyer `fiche-en-clair-<version>-sources.zip`.
 - Instructions de build pour le relecteur :
 
   ```
   Node 24, pnpm 10.
   pnpm install --frozen-lockfile
   pnpm zip:firefox
-  Résultat : .output/bulletin-clair-<version>-firefox.zip
+  Résultat : .output/fiche-en-clair-<version>-firefox.zip
   ```
 
 - Notes pour le relecteur : l’extension n’agit que sur l’aperçu d’un bulletin de paie, derrière un
