@@ -27,6 +27,15 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svg(tag: string, attributes: Record<string, string | number>, ...children: Node[]) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+  node.append(...children);
+  return node;
+}
+
 function card(title: string, subtitle: string | undefined, ...children: Child[]) {
   return el(
     'section',
@@ -37,111 +46,245 @@ function card(title: string, subtitle: string | undefined, ...children: Child[])
   );
 }
 
+/** Carte du haut de page : icône, titre, valeur facultative à droite. */
+function panel(icon: string, title: string, aside: Child, ...children: Child[]) {
+  const badge = el('span', 'panel-icon', icon);
+  badge.setAttribute('aria-hidden', 'true');
+  return el(
+    'section',
+    'card panel',
+    el('header', 'panel-head', badge, el('h2', undefined, title), aside),
+    ...children,
+  );
+}
+
+function line(label: string, value: string, options: { hint?: string; strong?: boolean } = {}) {
+  return el(
+    'div',
+    `line${options.strong ? ' strong' : ''}`,
+    el(
+      'div',
+      'line-text',
+      el('span', undefined, label),
+      options.hint && el('span', 'muted', options.hint),
+    ),
+    el('span', 'line-value', value),
+  );
+}
+
 function hero(payslip: Payslip, previous?: HistoryEntry) {
+  const period = payslip.period?.label.toLowerCase();
+  const intro = el('p', 'hero-intro', 'Voici votre bulletin de paie');
+  if (period) {
+    intro.append(/^[aeiouyéèh]/.test(period) ? ' d’' : ' de ', el('strong', undefined, period));
+  }
+  intro.append(', en euros');
+
   const paid = [
-    payslip.paymentDate && `Versé le ${payslip.paymentDate}`,
+    payslip.paymentDate && `Versement le ${payslip.paymentDate}`,
     payslip.paymentMethod && `par ${payslip.paymentMethod.toLowerCase()}`,
   ]
     .filter(Boolean)
     .join(' ');
   const delta = previous ? payslip.netPaid - previous.netPaid : undefined;
-  const stat = (label: string, value: number | undefined) =>
-    value !== undefined &&
-    el('div', 'stat', el('span', 'muted', label), el('strong', undefined, euro(value)));
+  const row = (label: string, value: number, hint?: string, hintValue?: string) =>
+    el(
+      'div',
+      'hero-row',
+      el('div', 'hero-line', el('strong', undefined, label), el('strong', 'num', euro(value))),
+      hint && el('div', 'hero-line sub', el('span', undefined, hint), el('span', 'num', hintValue)),
+    );
 
   return el(
     'section',
     'hero',
-    el('p', 'eyebrow', `Fiche de paie${payslip.period ? ` · ${payslip.period.label}` : ''}`),
-    el('p', 'hero-label', 'Net payé'),
-    el('p', 'hero-amount', euro(payslip.netPaid)),
-    paid && el('p', 'hero-sub', paid),
-    delta !== undefined &&
-      previous &&
-      el(
-        'p',
-        `chip ${Math.abs(delta) < 0.005 ? '' : delta > 0 ? 'up' : 'down'}`,
-        Math.abs(delta) < 0.005
-          ? `Identique à ${previous.label}`
-          : `${signed(delta)} par rapport à ${previous.label}`,
-      ),
     el(
       'div',
-      'stats',
-      stat('Brut', payslip.gross),
-      stat('Net avant impôt', payslip.netBeforeTax),
-      stat('Coût pour l’employeur', payslip.employerCost),
+      'hero-top',
+      el('h1', undefined, 'Bonjour !'),
+      intro,
+      row(
+        'Votre salaire avant impôt',
+        payslip.netBeforeTax,
+        payslip.tax &&
+          `Prélèvement à la source${payslip.tax.rate === undefined ? '' : ` (${PLAIN.format(payslip.tax.rate)} %)`}`,
+        payslip.tax && euro(payslip.tax.amount),
+      ),
+      payslip.netSocial !== undefined &&
+        row(
+          'Votre montant net social',
+          payslip.netSocial,
+          'Ce montant sert au calcul de vos aides sociales',
+        ),
+    ),
+    el(
+      'div',
+      'hero-bottom',
+      el(
+        'div',
+        'hero-line total',
+        el('strong', undefined, 'Votre salaire après impôt'),
+        el('strong', 'num', euro(payslip.netPaid)),
+      ),
+      paid && el('p', 'hero-note', paid),
+      delta !== undefined &&
+        previous &&
+        el(
+          'p',
+          `chip ${Math.abs(delta) < 0.005 ? '' : delta > 0 ? 'up' : 'down'}`,
+          Math.abs(delta) < 0.005
+            ? `Identique à ${previous.label}`
+            : `${signed(delta)} par rapport à ${previous.label}`,
+        ),
     ),
   );
 }
 
-interface Step {
-  label: string;
-  hint?: string;
-  /** Variation (négative = retenue) ; `undefined` pour un palier. */
-  delta?: number;
-  /** Niveau atteint après l'étape. */
-  level: number;
-}
+function netCalculation(payslip: Payslip) {
+  const bonuses = payslip.earnings
+    .filter((earning) => /prime|bonus|gratification/i.test(earning.label) && earning.amount > 0)
+    .reduce((sum, earning) => sum + earning.amount, 0);
+  const detail = (lines: Payslip['adjustments']) =>
+    `Dont ${lines.map((item) => `${item.label.toLowerCase()} (${euro(Math.abs(item.amount))})`).join(', ')}`;
+  const added = payslip.adjustments.filter((item) => item.amount > 0);
+  const withheld = payslip.adjustments.filter((item) => item.amount < 0);
+  const total = (lines: Payslip['adjustments']) =>
+    lines.reduce((sum, item) => sum + Math.abs(item.amount), 0);
+  const minus = (value: number) => `− ${euro(value)}`;
 
-function cascade(payslip: Payslip) {
-  const steps: Step[] = [{ label: 'Salaire brut', level: payslip.gross }];
-  let level = payslip.gross;
-  const push = (label: string, delta: number, hint?: string) => {
-    level += delta;
-    steps.push({ label, delta, level, hint });
-  };
-  push('Cotisations salariales', -payslip.totalEmployee, 'santé, retraite, chômage, CSG…');
-  for (const line of payslip.adjustments) if (line.amount !== 0) push(line.label, line.amount);
-  steps.push({ label: 'Net avant impôt', level: payslip.netBeforeTax });
-  level = payslip.netBeforeTax;
-  if (payslip.tax) {
-    push(
-      'Impôt sur le revenu',
-      -payslip.tax.amount,
-      payslip.tax.rate === undefined
-        ? 'prélevé à la source'
-        : `prélevé à la source, taux ${RATE.format(payslip.tax.rate)} %`,
-    );
-  }
-  steps.push({ label: 'Net payé', level: payslip.netPaid });
-
-  const scale = Math.max(payslip.gross, ...steps.map((step) => step.level), 1);
-  const percent = (value: number) => `${Math.max(0, (value / scale) * 100).toFixed(2)}%`;
-
-  const rows = steps.map((step) => {
-    const bar = el('span', 'bar');
-    if (step.delta === undefined) {
-      bar.style.width = percent(step.level);
-    } else {
-      bar.style.marginLeft = percent(Math.min(step.level, step.level - step.delta));
-      bar.style.width = percent(Math.abs(step.delta));
-    }
-    const kind = step.delta === undefined ? 'total' : step.delta < 0 ? 'minus' : 'plus';
-    return el(
-      'li',
-      `step ${kind}`,
-      el(
-        'div',
-        'step-text',
-        el('span', 'step-label', step.label),
-        step.hint && el('span', 'muted', step.hint),
-      ),
-      el('div', 'track', bar),
-      el('strong', 'step-amount', step.delta === undefined ? euro(step.level) : signed(step.delta)),
-    );
-  });
-
-  return card(
-    'Du brut au net',
+  return panel(
+    '💰',
+    'Calcul du net',
     undefined,
-    el('ol', 'cascade', ...rows),
+    el(
+      'div',
+      'lines',
+      line('Rémunération brute', euro(payslip.gross), {
+        strong: true,
+        hint: bonuses > 0 ? `Dont ${euro(bonuses)} de primes` : undefined,
+      }),
+      line('Cotisations et contributions salariales', minus(payslip.totalEmployee)),
+      added.length > 0 &&
+        line('Indemnités non soumises', `+ ${euro(total(added))}`, { hint: detail(added) }),
+      withheld.length > 0 &&
+        line('Autres retenues', minus(total(withheld)), { hint: detail(withheld) }),
+      payslip.tax && line('Prélèvement à la source', minus(payslip.tax.amount)),
+    ),
+    line('Net à payer', euro(payslip.netPaid), { strong: true }),
     !payslip.consistent &&
       el(
         'p',
         'warning',
         'Les montants lus ne retombent pas exactement sur le net payé : vérifiez sur le bulletin original.',
       ),
+  );
+}
+
+const days = (value: number | undefined) => (value === undefined ? '' : `${PLAIN.format(value)} j`);
+
+function leaves(payslip: Payslip) {
+  if (payslip.leaves.length === 0) return undefined;
+  const balance = payslip.leaves.reduce((sum, leave) => sum + (leave.balance ?? 0), 0);
+  return panel(
+    '🌴',
+    'Solde de congés',
+    el('strong', 'panel-aside', `${PLAIN.format(balance)} jours`),
+    table(
+      ['Type', 'Pris', 'Acquis', 'Restant'],
+      payslip.leaves.map((leave) => [
+        leave.label,
+        days(leave.taken),
+        days(leave.acquired),
+        days(leave.balance),
+      ]),
+    ),
+  );
+}
+
+function cumuls(payslip: Payslip) {
+  const annual = (pattern: RegExp) =>
+    payslip.cumuls.find((cumul) => pattern.test(cumul.label))?.annual;
+  const gross = annual(/^brut/i);
+  const hours = annual(/^heures$/i);
+  const overtime = annual(/^heures suppl/i);
+  const taxable = annual(/net imposable/i);
+  const tax = payslip.tax?.yearToDate;
+  if ([gross, hours, overtime, taxable, tax].every((value) => value === undefined))
+    return undefined;
+  const year = payslip.period?.year;
+  return panel(
+    '🔎',
+    year ? `Cumuls depuis janv. ${year}` : 'Cumuls annuels',
+    undefined,
+    el(
+      'div',
+      'lines',
+      gross !== undefined && line('Salaire brut', euro(gross), { strong: true }),
+      tax !== undefined && line('Prélèvement à la source', euro(tax)),
+      overtime !== undefined &&
+        overtime !== 0 &&
+        line('Heures supplémentaires', `${PLAIN.format(overtime)} h`),
+      hours !== undefined && line('Temps travaillé', `${PLAIN.format(hours)} h`),
+    ),
+    taxable !== undefined && line('Net imposable', euro(taxable), { strong: true }),
+  );
+}
+
+function taxChart(payslip: Payslip) {
+  if (payslip.gross <= 0) return undefined;
+  const health = payslip.families.find((total) => total.family === 'sante')?.employee ?? 0;
+  const tax = payslip.tax?.amount ?? 0;
+  const net = Math.max(0, Math.min(payslip.netPaid, payslip.gross));
+  const others = Math.max(0, payslip.gross - net - tax - Math.max(0, health));
+  const slices = [
+    { label: 'Salaire net', value: net, color: 'var(--slice-1)' },
+    { label: 'Prélèvement à la source', value: tax, color: 'var(--slice-2)' },
+    { label: 'Santé', value: Math.max(0, health), color: 'var(--slice-3)' },
+    { label: 'Autres cotisations', value: others, color: 'var(--slice-4)' },
+  ];
+  const sum = slices.reduce((total, slice) => total + slice.value, 0) || 1;
+  const share = (value: number) => (value / sum) * 100;
+
+  let offset = 0;
+  const arcs = slices.map((slice) => {
+    const length = share(slice.value);
+    const arc = svg('circle', {
+      cx: 60,
+      cy: 60,
+      r: 50,
+      fill: 'none',
+      stroke: slice.color,
+      'stroke-width': 9,
+      pathLength: 100,
+      'stroke-dasharray': `${length} ${100 - length}`,
+      'stroke-dashoffset': -offset,
+    });
+    offset += length;
+    return arc;
+  });
+  const chart = svg('svg', { viewBox: '0 0 120 120', class: 'donut', role: 'img' }, ...arcs);
+  chart.setAttribute('aria-label', 'Répartition du salaire brut');
+
+  return panel(
+    '🧮',
+    'Calcul des taxes',
+    undefined,
+    el('div', 'donut-wrap', chart),
+    el(
+      'ul',
+      'legend',
+      ...slices.map((slice) => {
+        const dot = el('span', 'dot');
+        dot.style.background = slice.color;
+        return el(
+          'li',
+          undefined,
+          dot,
+          el('span', undefined, slice.label),
+          el('span', 'muted', `(${PLAIN.format(share(slice.value))} %)`),
+        );
+      }),
+    ),
   );
 }
 
@@ -241,28 +384,6 @@ function definitionList(entries: [string, string | undefined][]) {
   return list;
 }
 
-function taxes(payslip: Payslip) {
-  const { tax } = payslip;
-  if (!tax && payslip.netTaxable === undefined && payslip.netSocial === undefined) return undefined;
-  return card(
-    'Impôt et montants de référence',
-    undefined,
-    definitionList([
-      ['Impôt prélevé ce mois', optional(tax?.amount, euro)],
-      ['Taux de prélèvement', tax?.rate === undefined ? undefined : `${RATE.format(tax.rate)} %`],
-      ['Net imposable', optional(payslip.netTaxable, euro)],
-      ['Impôt prélevé depuis janvier', optional(tax?.yearToDate, euro)],
-      ['Montant net social', optional(payslip.netSocial, euro)],
-    ]),
-    payslip.netSocial !== undefined &&
-      el(
-        'p',
-        'muted',
-        'Le montant net social est celui à déclarer pour la prime d’activité ou le RSA.',
-      ),
-  );
-}
-
 function employerCost(payslip: Payslip) {
   if (payslip.employerCost === undefined) return undefined;
   const ratio = payslip.netPaid > 0 ? payslip.employerCost / payslip.netPaid : undefined;
@@ -281,72 +402,33 @@ function employerCost(payslip: Payslip) {
   );
 }
 
-function leaves(payslip: Payslip) {
-  if (payslip.leaves.length === 0) return undefined;
-  const days = (value: number | undefined) => optional(value, (v) => `${PLAIN.format(v)} j`);
-  return card(
-    'Congés et RTT',
-    undefined,
-    el(
-      'div',
-      'leaves',
-      ...payslip.leaves.map((leave) =>
-        el(
-          'div',
-          'leave',
-          el('span', 'muted', leave.label),
-          el('strong', undefined, days(leave.balance) || '—'),
-          el(
-            'span',
-            'muted',
-            [
-              leave.acquired !== undefined && `acquis ${days(leave.acquired)}`,
-              leave.taken !== undefined && `pris ${days(leave.taken)}`,
-            ]
-              .filter(Boolean)
-              .join(' · '),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-function cumuls(payslip: Payslip) {
-  if (payslip.cumuls.length === 0 && payslip.infos.length === 0) return undefined;
-  return card(
-    'Cumuls',
-    undefined,
-    payslip.cumuls.length > 0 &&
-      table(
-        ['', 'Ce mois', 'Depuis janvier'],
-        payslip.cumuls.map((cumul) => [
-          cumul.label,
-          optional(cumul.monthly, PLAIN.format),
-          optional(cumul.annual, PLAIN.format),
-        ]),
-      ),
-    payslip.infos.length > 0 &&
-      table(
-        ['Autres montants du bulletin', ''],
-        payslip.infos.map((info) => [info.label, PLAIN.format(info.value)]),
-      ),
-  );
-}
-
 /** Construit la vue lisible. Uniquement du DOM créé à la main : aucun HTML issu du PDF n'est interprété. */
 export function renderPayslip(payslip: Payslip, previous?: HistoryEntry): HTMLElement {
+  const others = payslip.infos.length
+    ? card(
+        'Autres montants du bulletin',
+        undefined,
+        table(
+          ['Libellé', 'Montant'],
+          payslip.infos.map((info) => [info.label, PLAIN.format(info.value)]),
+        ),
+      )
+    : undefined;
   return el(
     'article',
     'payslip',
     hero(payslip, previous),
-    cascade(payslip),
+    el(
+      'div',
+      'columns',
+      el('div', 'column', netCalculation(payslip), cumuls(payslip)),
+      el('div', 'column', leaves(payslip), taxChart(payslip)),
+    ),
+    el('h2', 'section-title', 'Le détail'),
     contributions(payslip),
     earnings(payslip),
-    taxes(payslip),
     employerCost(payslip),
-    leaves(payslip),
-    cumuls(payslip),
+    others,
     el(
       'p',
       'footnote',
