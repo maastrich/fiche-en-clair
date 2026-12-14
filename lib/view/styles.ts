@@ -5,15 +5,8 @@ export const STYLES = /* css */ `
   --minus: #d92d20; --plus: #1a7f37;
   --slice-1: #00214d; --slice-2: #0b6fdb; --slice-3: #6cc7ea; --slice-4: #dcebfd;
   color: var(--ink);
+  color-scheme: light;
   font: 14px/1.4 Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :host, .root {
-    --bg: #12161c; --card: #1a2028; --ink: #eef1f5; --muted: #a3adba; --line: #2c343e; --zebra: #222a33;
-    --accent: #7cc4f5; --accent-soft: #1b3345; --hero-top: #17384d; --hero-bottom: #1d4259;
-    --minus: #ff8a7a; --plus: #6fcf97;
-    --slice-1: #9cc9ff; --slice-2: #3d8ff0; --slice-3: #2aa3c9; --slice-4: #2c3a4d;
-  }
 }
 * { box-sizing: border-box; }
 .payslip { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 20px; }
