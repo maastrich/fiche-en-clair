@@ -1,6 +1,7 @@
 # Installer Fiche en clair dès maintenant
 
-En attendant la validation par les stores, l'extension s'installe à la main en quelques minutes.
+En attendant la validation par le Chrome Web Store, l'extension s'installe à la main en quelques
+minutes.
 Aucune connaissance technique nécessaire.
 
 Tout se télécharge depuis la page de la
@@ -26,14 +27,14 @@ c'est normal pour une extension installée à la main, il suffit de le fermer.
 
 ## Firefox
 
-Firefox n'accepte durablement que les extensions signées par Mozilla. La version signée arrive ;
-d'ici là, l'installation est **temporaire** : elle disparaît à la fermeture de Firefox et se refait
-en trente secondes.
+L'extension est signée par Mozilla : l'installation est définitive.
 
-1. Télécharger le fichier `fiche-en-clair-<version>-firefox.zip`. Inutile de le dézipper.
-2. Ouvrir `about:debugging#/runtime/this-firefox`.
-3. Cliquer sur **Charger un module complémentaire temporaire…**
-4. Choisir le fichier `.zip` téléchargé.
+1. Dans Firefox, cliquer sur le fichier `fiche-en-clair-<version>-firefox.xpi` de la
+   [dernière version](https://github.com/maastrich/fiche-en-clair/releases/latest).
+2. Firefox demande confirmation : **Continuer l'installation**, puis **Ajouter**.
+
+Si Firefox télécharge le fichier au lieu de proposer l'installation : ouvrir `about:addons`, cliquer
+sur la roue dentée, puis **Installer un module depuis un fichier…** et choisir le `.xpi`.
 
 Firefox 128 ou plus récent est nécessaire.
 
@@ -52,17 +53,21 @@ analysé dans le navigateur ([politique de confidentialité](PRIVACY.md)).
 
 L'installation à la main ne se met pas à jour toute seule.
 
+**Chrome, Edge, Brave**
+
 1. Télécharger le zip de la nouvelle version et le dézipper.
 2. Remplacer le contenu de l'ancien dossier par celui du nouveau.
 3. Sur la page des extensions, cliquer sur la flèche ↻ de « Fiche en clair ».
 4. Recharger l'onglet Eurecia.
 
-Une fois l'extension disponible sur le store de votre navigateur, mieux vaut supprimer cette
-installation et passer par le store : les mises à jour deviennent automatiques.
+Une fois l'extension disponible sur le Chrome Web Store, mieux vaut supprimer cette installation et
+passer par le store : les mises à jour deviennent automatiques.
+
+**Firefox** : installer le `.xpi` de la nouvelle version, il remplace l'ancien.
 
 ## Désinstaller
 
-Page des extensions → « Fiche en clair » → **Supprimer**. Le dossier dézippé peut ensuite être mis
+Page des extensions (`about:addons` dans Firefox) → « Fiche en clair » → **Supprimer**. Le dossier dézippé peut ensuite être mis
 à la corbeille. L'historique local (quelques montants par mois) est effacé avec l'extension.
 
 ## Ça ne marche pas

@@ -79,7 +79,9 @@ les libellés, pas sur des positions fixes.
 3. Chrome Web Store : envoyer `-chrome.zip` dans la
    [console développeur](https://chrome.google.com/webstore/devconsole).
 4. Firefox : envoyer `-firefox.zip` puis `-sources.zip` sur
-   [addons.mozilla.org](https://addons.mozilla.org/developers/).
+   [addons.mozilla.org](https://addons.mozilla.org/developers/) (canal « On your own »), télécharger
+   le `.xpi` signé et l'attacher à la release :
+   `gh release upload v<version> fiche-en-clair-<version>-firefox.xpi`.
 
 Textes de la fiche, justifications de permissions et notes pour les relecteurs :
 [`store/listing.md`](store/listing.md). Captures : `store/screenshots/`, régénérées par
